@@ -1,0 +1,1020 @@
+/* =========================================================
+   🎀 Untuk Sayang — Happy Birthday Website Styles
+   ========================================================= */
+
+/* ===== Fonts ===== */
+@font-face {
+  font-family: 'Aloja';
+  src: url('assets/fonts/Aloja-extended.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Meowtalk';
+  src: url('assets/fonts/Meowtalk Demo.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'SpinnerRack';
+  src: url('assets/fonts/spinner-rack-bb.woff2') format('woff2');
+}
+
+/* ===== Root Variables ===== */
+:root {
+  --paper-overlay: rgba(255,247,249,0.6);
+  --card: rgba(255,255,255,0.92);
+  --accent: #770000;
+  --text: #1f1b1b;
+  --muted: #7b6f6f;
+  --gold: #c79b57;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  background: #faf8f8 url('assets/paper-bg.jpg') center/cover no-repeat fixed;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  overflow: hidden; /* penting agar tiap halaman pas satu layar */
+}
+
+/* ===== Main Layout ===== */
+.container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Semua halaman (view) penuh layar dan center */
+.view {
+  width: 100%;
+  height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.view.active {
+  display: flex;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  position: relative;
+}
+
+/* ===== Typography ===== */
+.hello-top, .my-love, .section-title, #noView .big-text {
+  font-family: 'Aloja', cursive;
+}
+.question, .menu-subtitle {
+  font-family: 'Meowtalk', cursive;
+}
+button, .btn {
+  font-family: 'SpinnerRack', sans-serif;
+}
+
+.hello-top {
+  font-size: 28px;
+  color: var(--text);
+}
+.my-love {
+  font-size: 58px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.question {
+  font-size: 18px;
+  color: var(--muted);
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* ===== Buttons ===== */
+.btn-row { display: flex; gap: 10px; margin-top: 10px; }
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50px;
+  padding: 12px 38px;
+  line-height: 1;
+  padding-top: 5px;
+  padding-bottom: 10px;
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn:active { transform: scale(0.97); }
+.yes {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+.yes:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.no {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+.no:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ===== Gift Animation ===== */
+.gift-gif {
+  width: 160px;
+  height: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.gift-gif img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ===== Menu View ===== */
+.section-title {
+  font-size: 46px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.menu-subtitle {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 180px);
+  gap: 18px;
+  justify-content: center;
+}
+.card-item {
+  background: rgba(255,255,255,0.9);
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  transition: all 0.3s ease;
+}
+.card-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px 4px rgba(255,105,180,0.2);
+}
+.card-item img {
+  width: 65%;
+  max-width: 100px;
+  margin-bottom: 8px;
+}
+.card-item p {
+  font-family: 'SpinnerRack', sans-serif;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+/* 🎂 Virtual Birthday Cake Scene */
+.cake {
+  position: relative;
+  display: inline-block;
+  width: 320px; /* ubah ukuran sesuai kebutuhan */
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.cake-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px; /* opsional, biar lembut tepinya */
+}
+
+/* 🕯️ Lilin di atas kue */
+.candle {
+  position: absolute;
+  top: 85px; /* 🔧 sesuaikan posisi lilin di atas kue */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 50px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ff8fa3,
+    #ff8fa3 5px,
+    #ffd6e0 5px,
+    #ffd6e0 10px
+  );
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* 🔥 Api lilin */
+.flame {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(ellipse at bottom, #ffd700 0%, #ff8c00 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px 6px rgba(255,200,0,0.7);
+  animation: flicker 0.2s infinite alternate;
+}
+
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+  to { transform: translateX(-50%) scale(1.1); opacity: 1; }
+}
+
+.blow-text {
+  font-family: 'SpinnerRack', sans-serif;
+  color: var(--accent);
+  font-size: 24px;
+  margin-bottom: 110px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.blow-text:hover {
+  transform: scale(1.1);
+  color: var(--accent);
+}
+
+.wish-text {
+  font-family: 'Aloja', cursive;
+  color: var(--accent);
+  font-size: 38px;
+  margin-bottom: 90px;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 🔥 Hilangkan api lilin saat padam */
+.flame.off {
+  opacity: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transform: translateX(-50%) translateY(-10px) scale(1.2);
+  transition: all 0.8s ease-out;
+}
+/* 🔥 Animasi padam lebih natural */
+@keyframes flameBlowOut {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    box-shadow: 0 0 20px 5px rgba(255,200,0,0.6);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) translateY(-15px) scale(0.8);
+    box-shadow: 0 0 10px 2px rgba(255,150,0,0.3);
+  }
+  80% {
+    opacity: 0.3;
+    transform: translateX(-50%) translateY(-25px) scale(0.5);
+    box-shadow: 0 0 4px 1px rgba(255,120,0,0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-35px) scale(0.3);
+    box-shadow: none;
+  }
+}
+
+.flame.off {
+  animation: flameBlowOut 1.2s ease forwards;
+}
+
+/* =========================================================
+   🌫️ Efek Padam dan Asap Lilin (lebih natural)
+   ========================================================= */
+
+/* 🔥 Saat api padam, animasinya lebih lembut dan naik sedikit */
+.flame.off {
+  animation: flameBlowOut 1.2s ease forwards;
+}
+
+@keyframes flameBlowOut {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    box-shadow: 0 0 20px 5px rgba(255,200,0,0.6);
+  }
+  40% {
+    opacity: 0.8;
+    transform: translateX(-50%) translateY(-10px) scale(0.9);
+    box-shadow: 0 0 12px 3px rgba(255,150,0,0.4);
+  }
+  70% {
+    opacity: 0.4;
+    transform: translateX(-50%) translateY(-25px) scale(0.6);
+    box-shadow: 0 0 5px 1px rgba(255,120,0,0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-35px) scale(0.3);
+    box-shadow: none;
+  }
+}
+
+/* 🌫️ Multi-smoke effect for natural candle blowout */
+.smoke {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, rgba(30,30,30,0.8) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.8;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateX(-50%) translateY(-40px) scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-80px) scale(2);
+  }
+}
+
+.smoke.active {
+  animation: smokeRise 2s ease-out forwards;
+}
+
+.smoke1.active { animation-delay: 0s; }
+.smoke2.active { animation-delay: 0.3s; }
+.smoke3.active { animation-delay: 0.6s; }
+
+/* 🔥 Lebih halus untuk animasi padam */
+.flame.off {
+  animation: flameBlowOut 1.5s ease-out forwards;
+}
+
+@keyframes flameBlowOut {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    box-shadow: 0 0 20px 5px rgba(255,200,0,0.6);
+  }
+  40% {
+    opacity: 0.7;
+    transform: translateX(-50%) translateY(-10px) scale(0.9);
+    box-shadow: 0 0 10px 2px rgba(255,160,0,0.4);
+  }
+  70% {
+    opacity: 0.3;
+    transform: translateX(-50%) translateY(-25px) scale(0.6);
+    box-shadow: 0 0 4px 1px rgba(255,120,0,0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-40px) scale(0.3);
+    box-shadow: none;
+  }
+}
+
+
+/* ===== Flower View ===== */
+/* 🌸 Flower View with left & right words */
+#flowerView .flower-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 100px;
+  flex-wrap: nowrap;
+  margin-top: -30px;
+  margin-bottom: -30px;
+  position: relative;
+  transform: translateX(-37px); /* 🌸 geser ke kiri agar pas tengah */
+}
+
+/* 🌸 (Opsional) Samakan lebar semua bubble agar bentuknya seragam */
+#flowerView .flower-side p {
+  width: 380px;
+  max-width: 100%;
+}
+
+#flowerView .flower-side.left-side {
+  transform: translateX(100px); /* 🌸 geser ke kiri agar pas tengah */
+}
+
+#flowerView .flower-side.right-side {
+  margin-left: -40px; /* tarik sedikit ke kiri */
+}
+
+#flowerView .flower-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#flowerView .flower-side p {
+  font-family: 'Meowtalk', cursive;
+  font-size: 18px;
+  color: var(--accent);
+  background: rgba(255,255,255,0.8);
+  border-radius: 20px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+#flowerView .flower-side p:hover {
+  transform: scale(1.1);
+  background: #ffe3eb;
+}
+
+#flowerView .flower-card {
+  background: rgba(255,255,255,0.9);
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  padding: 30px 20px;
+  width: 430px;
+  height: 500px;
+  box-shadow: 0 4px 16px rgba(255,105,180,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  margin-top: -30px;
+  margin-bottom: 70px;
+}
+#flowerView .flower-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px 6px rgba(255,105,180,0.25);
+}
+
+#flowerView .flower-img {
+  width: 90%;
+  border-radius: 12px;
+  object-fit: contain;
+  margin-top: -150px;
+  margin-bottom: 12px;
+}
+
+#flowerView .flower-text {
+  font-family: 'SpinnerRack', sans-serif;
+  color: var(--accent);
+  font-size: 35px;
+  margin-bottom: -100px;
+  text-align: center;
+}
+/* 🌸 Manual Posisi Tulisan di Flower View (pakai margin bukan transform) */
+
+/* === KIRI === */
+#flowerView .flower-side.left-side p:nth-child(1) { margin-left: -10px; margin-top: -10px; }
+#flowerView .flower-side.left-side p:nth-child(2) { margin-left: 40px; margin-top: 50px; }
+#flowerView .flower-side.left-side p:nth-child(3) { margin-left: -10px; margin-top: 50px; }
+#flowerView .flower-side.left-side p:nth-child(4) { margin-left: 40px; margin-top: 50px; }
+#flowerView .flower-side.left-side p:nth-child(5) { margin-left: -10px; margin-top: 50px; }
+
+/* === KANAN === */
+#flowerView .flower-side.right-side p:nth-child(1) { margin-left: 10px; margin-top: -10px; }
+#flowerView .flower-side.right-side p:nth-child(2) { margin-left: 20px; margin-top: 50px; }
+#flowerView .flower-side.right-side p:nth-child(3) { margin-left: 30px; margin-top: 50px; }
+#flowerView .flower-side.right-side p:nth-child(4) { margin-left: 40px; margin-top: 50px; }
+#flowerView .flower-side.right-side p:nth-child(5) { margin-left: 50px; margin-top: 50px; }
+
+/* 🌸 Overlap bergantian — kiri dan kanan */
+#flowerView .flower-side.left-side p:nth-child(odd) {
+  margin-right: -120px; /* timpa ke arah tengah */
+  position: relative;
+  z-index: 2;
+}
+#flowerView .flower-side.left-side p:nth-child(even) {
+  margin-right: -40px; /* posisi normal */
+}
+
+#flowerView .flower-side.right-side p:nth-child(odd) {
+  margin-left: -90px; /* timpa ke arah tengah */
+  position: relative;
+  z-index: 2;
+}
+#flowerView .flower-side.right-side p:nth-child(even) {
+  margin-left: -40px; /* posisi normal */
+}
+
+/* ===== Love Lock View ===== */
+.song-top {
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 1.6rem;
+  color: #4b2f37;
+  margin-top: -70px;
+  margin-bottom: 5px;
+}
+.youtube-thumb {
+  position: relative;
+  width: 680px; /* 📺 diperbesar dari 320px */
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  margin: 10px -10px; /* beri jarak atas bawah biar seimbang */
+  border: 4px solid #000; /* 💖 border cantik */
+}
+.youtube-thumb:hover { transform: scale(1.05); }
+.youtube-thumb img { width: 100%; display: block; }
+.play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border-radius: 50%;
+  width: 100px; height: 100px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.song-title {
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 25px;
+  margin: 10px 0 20px;
+  position: relative;
+  top: -10px;           /* 🩷 naikkan sedikit */
+}
+.secret-btn {
+  background: #ffdce2;
+  color: #4b2f37;
+  border: none;
+  border-radius: 40px;
+  padding: 10px 26px;
+  font-size: 1.1rem;
+  padding: 8px 30px;
+  line-height: 1;
+  margin-top: 2px;
+  margin-bottom: 0px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#lockView .secret-btn {
+  position: relative;
+  top: -10px; /* 🩷 geser ke atas */
+}
+.secret-btn:hover { background: #bf002b; transform: scale(1.05); }
+
+.secretPopup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+}
+.secretPopup.active { display: flex; }
+.secretCard {
+  background: #fffafc;
+  padding: 26px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  font-family: 'Meowtalk';
+  font-size: 3.2rem;
+  color: #4b2f37;
+}
+
+/* ===== Letter View ===== */
+
+#letterView .photo-full {
+  position: relative;
+  width: 200px;
+  height: 141px;
+  margin-top: -110px;
+  margin-bottom: -20px;
+  border-radius: 16px;
+}
+#letterView img.photo-full {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover; /* ganti ke contain kalau mau foto utuh */
+  display: block;
+}
+
+/* ===== Footer ===== */
+footer {
+  position: fixed;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  z-index: 10;
+}
+
+/* ===== 🎀 Samakan Ukuran Semua Tombol ===== */
+
+/* Gaya umum untuk tombol besar */
+.btn-large,
+.secret-btn,
+.music-control {
+  border-radius: 30px;
+  padding: 8px 20px;
+  line-height: 1;
+  padding-top: 4px;
+  padding-bottom: 12px;
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 18px;
+  box-shadow: 0 8px 24px rgba(31,27,27,0.12);
+}
+
+/* Tombol Secret Message */
+.secret-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  text-transform: uppercase;
+}
+.secret-btn:hover {
+  background: #ff7676;
+  transform: translateY(-2px);
+}
+
+/* Tombol Music Control */
+.music-control {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 30px;
+  padding: 8px 20px;
+  line-height: 1;
+  padding-top: 4px;
+  padding-bottom: 12px;
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 18px;
+  box-shadow: 0 8px 24px rgba(31,27,27,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 240px;
+}
+.home-btn.visible { opacity: 1; pointer-events: auto; }
+.home-btn:hover { background: #ff7676; transform: translateY(-2px); }
+
+/* Music Control */
+.music-control {
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 30px;
+  padding: 4px 8px;
+  box-shadow: 0 8px 24px rgba(31,27,27,0.12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 🎵 Efek gelombang lembut di tombol musik saat musik bermain */
+.music-control {
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 40px;
+  padding: 10px 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 240px;
+}
+
+.music-left, .music-center, .music-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.1);
+}
+
+.track-title {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#musicVol {
+  width: 80px;
+  accent-color: #fff;
+  cursor: pointer;
+}
+.music-control { transform: scale(0.7); }
+
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .my-love { font-size: 42px; }
+  .grid { grid-template-columns: repeat(2, 140px); gap: 12px; }
+  .youtube-thumb { width: 260px; }
+  .flower-center img { width: 160px; height: 160px; }
+  .letter { font-size: 14px; padding: 16px; }
+}
+
+.music-control {
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 30px;
+  padding: 4px 8px;
+  box-shadow: 0 8px 24px rgba(31,27,27,0.12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: visible;
+}
+
+.music-control::before,
+.music-control::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-control.playing::before {
+  animation: pulseOne 2.4s infinite ease-in-out;
+  opacity: 0.6;
+}
+.music-control.playing::after {
+  animation: pulseTwo 2.4s infinite ease-in-out 1.2s;
+  opacity: 0.4;
+}
+
+@keyframes pulseOne {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  70% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes pulseTwo {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+  70% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+.music-btn .icon {
+  display: inline-block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.music-btn.changing .icon {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* === 🌸 Subpage Footer Style (garis, teks, tombol) === */
+.subpage-footer {
+  position: relative;     /* ubah dari absolute → relative agar ikut isi halaman */
+  width: 100%;
+  text-align: center;
+  margin-top: 350px;       /* beri jarak aman dari konten utama */
+  padding-bottom: 40px;   /* ruang tambahan di bawah footer */
+}
+.view.subpage {
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;       /* aktifkan scroll */
+  padding-bottom: 140px;  /* beri ruang agar footer tidak ketutup tombol musik */
+}
+
+.footer-title {
+  font-family: 'Aloja', cursive;
+  font-size: 26px;
+  color: var(--accent);
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.footer-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 18px;
+  padding: 8px 20px;
+  line-height: 1;
+  margin-top: 4px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 18px rgba(31,27,27,0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.footer-btn:hover {
+  background: #ff7676;
+  transform: translateY(-2px);
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+  .footer-title { font-size: 22px; }
+  .footer-btn { font-size: 16px; padding: 6px 18px; }
+}
+
+/* === ⚙️ Layout Fix untuk Halaman Utama & Subpage === */
+
+/* Halaman utama (intro, menu, noView) — tidak bisa scroll */
+body {
+  overflow: hidden;
+}
+
+/* View utama (intro/menu) selalu center */
+.view:not(.subpage) {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Subpage — bisa discroll */
+.view.subpage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding-top: 60px;
+  padding-bottom: 200px; /* ruang bawah agar footer terlihat */
+}
+
+/* Konten utama subpage */
+.subpage-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  min-height: calc(100vh - 260px); /* lebih pendek agar footer punya ruang */
+  padding: 20px 18px 60px;
+}
+
+/* Footer subpage */
+.subpage-footer {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  margin-top: 15px;     /* beri jarak lebih besar dari konten */
+  padding: 5px 0 10px; /* spasi bawah lebih luas agar tidak bertabrakan */
+  opacity: 1;
+  transform: none;
+}
+
+.footer-title {
+  font-family: 'Aloja', cursive;
+  font-size: 26px;
+  color: var(--accent);
+  margin-top: 30px;
+  margin-bottom: 15px;
+  
+}
+
+/* === 🌸 Footer Line Full Width di Setiap Subpage === */
+.subpage-footer::before {
+  content: "";
+  display: block;
+  width: 100vw; /* 🔥 penuh satu layar (viewport width) */
+  height: 2px;
+  border-top: 2px dashed var(--accent);
+  margin-bottom: -50px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.6;
+}
+
+
+.footer-btn {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50px;
+  padding: 12px 38px;
+  line-height: 1;
+  padding-top: 5px;
+  padding-bottom: 10px;
+  font-family: 'SpinnerRack', sans-serif;
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.footer-btn:hover {
+  background: #ff7676;
+  transform: translateY(-2px);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .subpage-content {
+    min-height: calc(100vh - 300px);
+    padding-bottom: 80px;
+  }
+  .subpage-footer {
+    margin-top: 80px;
+    padding-bottom: 120px;
+  }
+  .footer-title { font-size: 22px; }
+  .footer-btn { font-size: 16px; padding: 8px 20px; }
+}
+
+/* === 🌫️ Transparan Scrollbar (Modern Browsers) === */
+
+/* Untuk Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;             /* lebar scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;  /* jalur transparan */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 0, 0, 0.3); /* warna handle transparan (sesuai var(--accent)) */
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 0, 0, 0.5); /* sedikit lebih gelap saat dihover */
+}
+
+/* Untuk Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(119, 0, 0, 0.3) transparent; /* handle + track */
+}

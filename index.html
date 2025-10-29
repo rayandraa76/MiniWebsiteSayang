@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Untuk Sayang — Happy Birthday</title>
+  <meta name="description" content="Hadiah ulang tahun interaktif dari Rama untuk Sayang — kenangan, surat cinta, dan rindu.">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ===== Audio ===== -->
+  <audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+  <audio id="sparkle" src="assets/sparkle.wav" preload="auto"></audio>
+
+  <!-- ===== Main Container ===== -->
+  <main class="container" id="app">
+
+    <!-- === Intro === -->
+    <section class="view active center" id="introCard" aria-live="polite">
+      <div class="gift-gif"><img src="assets/gift_happy.gif" alt="Gift animation"></div>
+      <h1 class="hello-top">Happy Birthday</h1>
+      <h2 class="my-love">My Love!</h2>
+      <p class="question">Do you want to see your gift?</p>
+      <div class="btn-row">
+        <button class="btn yes" id="yesBtn">YES PLEASE</button>
+        <button class="btn no" id="noBtn">NO THANKS</button>
+      </div>
+    </section>
+
+    <!-- === “No Thanks” View === -->
+    <section class="view center" id="noView" aria-hidden="true">
+      <div class="gift-gif"><img src="assets/gift_sad.gif" alt="Sad gift"></div>
+      <h3 class="muted-sm"><span class="big-text">I promise you'll like it</span></h3>
+      <div class="btn-row"><button class="btn yes" id="tryAgain">Try again</button></div>
+    </section>
+
+    <!-- === Menu View === -->
+    <section class="view center" id="menuView" aria-hidden="true">
+      <h2 class="section-title">THESE ARE FOR YOU</h2>
+      <p class="menu-subtitle">I hope you like it, I love you!</p>
+
+      <div class="grid" role="list">
+        <button class="card-item" id="iconPhoto" role="listitem">
+          <img src="assets/icon_photo.png" alt="Photo icon">
+          <p>Cake</p>
+        </button>
+        <button class="card-item" id="iconFlower" role="listitem">
+          <img src="assets/icon_flower.png" alt="Flower icon">
+          <p>Flower</p>
+        </button>
+        <button class="card-item" id="iconLock" role="listitem">
+          <img src="assets/icon_lock.png" alt="Love lock icon">
+          <p>Love Lock</p>
+        </button>
+        <button class="card-item" id="iconLetter" role="listitem">
+          <img src="assets/icon_letter.png" alt="Letter icon">
+          <p>Letter</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- === Photo View === -->
+<section class="view center subpage" id="photoView" aria-hidden="true">
+  <div class="subpage-content birthday-scene">
+    
+    <!-- 🎂 Virtual Birthday Cake -->
+    <div class="cake">
+	<img src="assets/kue.png" alt="Birthday Cake" class="cake-img">
+      <div class="candle">
+  <div class="flame"></div>
+  <div class="smoke smoke1"></div>
+  <div class="smoke smoke2"></div>
+  <div class="smoke smoke3"></div>
+</div>
+    </div>
+
+    <!-- 💨 Text untuk meniup -->
+    <h2 class="blow-text">pencet ini buat niup lilin nya sayang 🎂</h2>
+
+    <!-- 🎉 Teks ucapan setelah meniup -->
+    <h3 class="wish-text" style="display:none;">yeayy!! Happy Birthday sayang, jangan lupa doa nya 💖</h3>
+
+    <!-- 🩷 Footer -->
+    <div class="subpage-footer">
+      <h2 class="footer-title">Your Birthday Cake 💖</h2>
+      <button class="btn footer-btn" id="backHomeBtn">Back to Menu</button>
+    </div>
+
+  </div>
+</section>
+
+    <!-- === Flower View === -->
+    <section class="view center subpage" id="flowerView" aria-hidden="true">
+	<div class="subpage-content">
+      <div class="flower-layout">
+    <!-- 🌷 Kolom kiri -->
+    <div class="flower-side left-side">
+      <p>I'm so sorry i'ts just virtual flower</p>
+      <p>I'm so sorry i can't give you a real flower right now</p>
+      <p>I'm so sorry in your special day, i can't give you anything</p>
+      <p>I'm sorry i still can't give you what you want</p>
+      <p>I just can say sorry right now</p>
+    </div>
+
+    <!-- 🌸 Gambar di tengah -->
+    <div class="flower-box">
+      <div class="flower-card">
+        <img src="assets/buket_tulip.png" alt="Flower" class="flower-img">
+        <p class="flower-text">🌸 Bouqet Flowers 🌸</p>
+      </div>
+    </div>
+
+    <!-- 💖 Kolom kanan -->
+    <div class="flower-side right-side">
+      <p>I hope you at least happy with this bouqet</p>
+      <p>I hope you enjoy your gift</p>
+      <p>I hope you can be patient with me</p>
+      <p>I hope i can give you a real gift</p>
+      <p>I love you so much and more 🤍</p>
+    </div>
+  </div>
+	  <div class="subpage-footer">
+		<h2 class="footer-title">Your Favorite, Bouqet 💖</h2>
+		<button class="btn footer-btn" id="backHomeBtn">Back to Menu</button>
+	  </div>
+	 </div>
+    </section>
+
+    <!-- === Love Lock View === -->
+    <section class="view center subpage" id="lockView" aria-hidden="true">
+	<div class="subpage-content">
+      <h3 class="song-top">this song reminds me of you (⁠>⁠‿⁠<⁠)</h3>
+      <div class="youtube-wrap">
+        <a href="https://www.youtube.com/watch?v=d5gf9dXbPi0" target="_blank" rel="noopener noreferrer" class="youtube-link">
+          <div class="youtube-thumb">
+            <img src="assets/youtube_placeholder.png" alt="Watch on YouTube">
+            <div class="play-btn">▶</div>
+          </div>
+        </a>
+      </div>
+      <div class="song-title">BIRDS OF A FEATHER – Billie Eilish</div>
+      <button class="btn secret-btn" id="secretBtn">secret message: 1:16 - 1:35 💌</button>
+
+      <div id="secretPopup" class="secretPopup" aria-hidden="true">
+        <div id="secretCard" class="secretCard">
+		<p>I'll love you 'til the day that I die</p>
+        <p>'Til the day that I die</p>
+        <p>'Til the light leaves my eyes</p>
+        <p>'Til the day that I die</p>
+        <p style="margin-top:10px;font-weight:700"></p>
+		</div>
+      </div>
+	  <div class="subpage-footer">
+		<h2 class="footer-title">this song describes how i feel about you 🤍</h2>
+		<button class="btn footer-btn" id="backHomeBtn">Back to Menu</button>
+	  </div>
+	 </div>
+    </section>
+
+    <!-- === Letter View === -->
+    <section class="view center subpage" id="letterView" aria-hidden="true">
+  <div class="subpage-content photo-fullscreen">
+    <img src="assets/ulangtahun1.png" alt="I LOVE YOU" class="photo-full">
+ 
+	  <div class="subpage-footer">
+		<h2 class="footer-title">For You, My Love 💖</h2>
+		<button class="btn footer-btn" id="backHomeBtn">Back to Menu</button>
+	  </div>
+	 </div>
+    </section>
+  </main>
+
+  <!-- === Footer === -->
+  <footer>
+    Halaman ini dibuat khusus oleh Rama untuk Sayang — 5 November
+  </footer>
+
+  <!-- === Floating Buttons === -->
+  <button id="homeBtn" class="home-btn" aria-label="Back to menu">Back to Menu</button>
+
+  <div class="music-control" id="musicControl">
+  <div class="music-left">
+    <button id="musicToggle" class="music-btn" aria-label="Play or pause music">
+      <span class="icon">▶️</span>
+    </button>
+  </div>
+
+  <div class="music-center">
+    <span class="track-title">Background Music</span>
+  </div>
+
+  <div class="music-right">
+    <input id="musicVol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+  </div>
+</div>
+
+  <!-- === Script === -->
+  <script src="script.js"></script>
+</body>
+</html>
